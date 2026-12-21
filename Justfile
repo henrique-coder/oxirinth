@@ -1,13 +1,13 @@
 default:
     @just --list
 
+dev:
+    uv run maturin develop
+
 update:
     uv sync --upgrade --all-groups
     cargo update
     pnpm update
-
-dev:
-    uv run maturin develop
 
 format:
     cargo fmt --all
