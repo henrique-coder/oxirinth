@@ -34,6 +34,9 @@ static CRYPTO_PROVIDER_INIT: Once = Once::new();
 /// ignored so initialization remains idempotent across embedded Python hosts.
 pub fn init_crypto_provider() {
     CRYPTO_PROVIDER_INIT.call_once(|| {
+        // `ring` is retained for hermetic cross-compilation across all wheel targets
+        // (including musllinux, armv7, Windows ARM64, and zigbuild) without CMake/NASM.
+        #[allow(deprecated)]
         let _ = rustls::crypto::ring::default_provider().install_default();
     });
 }
